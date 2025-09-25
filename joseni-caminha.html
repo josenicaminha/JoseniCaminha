@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseni Caminha - Escritor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .test-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 1.4em;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-pensador { background: #8B4513; }
+        .social-instagram { background: #E4405F; }
+        .social-facebook { background: #1877F2; }
+        .social-twitter { background: #1DA1F2; }
+        .social-email { background: #EA4335; }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-author {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #e67e22;
+        }
+
+        .about-author h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .about-author p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .rotating-quote {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            color: white;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .category-nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #2ecc71;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .content-item {
+            background: #f8f9fa;
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .content-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .content-author {
+            text-align: right;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 40px 0;
+        }
+
+        .admin-login {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .admin-login.hidden {
+            display: none;
+        }
+
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid #2ecc71;
+        }
+
+        .admin-panel.hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .visitor-comments {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 3px solid #27ae60;
+        }
+
+        .comment-form {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .comment-item {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .comment-name {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+
+        .comment-text {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .comment-date {
+            font-size: 0.9rem;
+            color: #888;
+            text-align: right;
+        }
+
+        .footer {
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .header h1 { font-size: 2em; }
+            .nav-buttons { flex-direction: column; align-items: center; }
+            .nav-btn { width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-indicator" id="status">
+        🔄 Carregando...
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>✨ Joseni Caminha</h1>
+            <p>Escritor • Pensamentos, Aforismos e Reflexões</p>
+            <div class="social-links">
+                <a href="https://www.pensador.com/autor/joseni_caminha" target="_blank" class="social-pensador">
+                    <i class="fas fa-book-open"></i>
+                </a>
+                <a href="https://www.instagram.com/caminhajoseni" target="_blank" class="social-instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/JoseniCaminha" target="_blank" class="social-facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://twitter.com/joseni_caminha" target="_blank" class="social-twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="mailto:jcaminha64@gmail.com" class="social-email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="about-author">
+            <h3>📖 Sobre o Autor</h3>
+            <p>Joseni Caminha é um escritor e educador cearense, nascido na cidade de Jaguaruana. Atualmente atua como professor do ensino fundamental na cidade de Cascavel-CE, onde dedica-se à formação de jovens mentes e à disseminação do conhecimento.</p>
+            <p>Suas obras exploram os meandros da existência humana através de pensamentos profundos, aforismos marcantes e frases que tocam a alma. Cada texto é uma jornada interior, um convite à contemplação e ao autoconhecimento.</p>
+            <div class="rotating-quote">
+                <em id="author-quote">"A palavra é a ponte entre a verdade e a mentira."</em>
+                <span style="font-style: italic; opacity: 0.9; font-size: 0.9em; margin-top: 10px;">- Joseni Caminha</span>
+            </div>
+        </div>
+
+        <div class="category-nav">
+            <h3 style="color: #2c3e50; margin-bottom: 20px;">📚 Explore os Escritos</h3>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showContent('pensamentos')">💭 Pensamentos</button>
+                <button class="nav-btn" onclick="showContent('aforismos')">🎯 Aforismos</button>
+                <button class="nav-btn" onclick="showContent('frases')">💫 Frases</button>
+            </div>
+        </div>
+
+        <div id="pensamentos" class="content-section active">
+            <h2>💭 Pensamentos</h2>
+            <div id="pensamentos-lista">
+                <div class="content-item">
+                    <h3>Sobre a Sabedoria</h3>
+                    <p class="content-text">"A verdadeira sabedoria não está em saber todas as respostas, mas em fazer as perguntas certas."</p>
+                    <p class="content-author">— Joseni Caminha</p>
+                </div>
+                <div class="content-item">
+                    <h3>O Conhecimento</h3>
+                    <p class="content-text">"O conhecimento é a luz que ilumina a escuridão da ignorância."</p>
+                    <p class="content-author">— Joseni Caminha</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="aforismos" class="content-section">
+            <h2>🎯 Aforismos</h2>
+            <div id="aforismos-lista">
+                <div class="content-item">
+                    <h3>A Palavra</h3>
+                    <p class="content-text">"A palavra é a ponte entre a verdade e a mentira."</p>
+                    <p class="content-author">— Joseni Caminha</p>
+                </div>
+                <div class="content-item">
+                    <h3>O Silêncio</h3>
+                    <p class="content-text">"O silêncio contribui para o entendimento do inexplicável."</p>
+                    <p class="content-author">— Joseni Caminha</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="frases" class="content-section">
+            <h2>💫 Frases</h2>
+            <div id="frases-lista">
+                <div class="content-item">
+                    <h3>O Tempo</h3>
+                    <p class="content-text">"O tempo é o caminho sem volta que percorremos durante o viver."</p>
+                    <p class="content-author">— Joseni Caminha</p>
+                </div>
+                <div class="content-item">
+                    <h3>A Vida</h3>
+                    <p class="content-text">"Viver é ver cada amanhecer como o surgimento de algo a ser vivido."</p>
+                    <p class="content-author">— Joseni Caminha</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-login" id="admin-login">
+            <h3>🔒 Área do Autor</h3>
+            <div style="max-width: 300px; margin: 0 auto;">
+                <input type="password" id="admin-password" placeholder="Digite sua senha" style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+                <button onclick="login()" class="btn">Entrar</button>
+            </div>
+        </div>
+
+        <div class="admin-panel hidden" id="admin-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                <h3>📝 Painel do Autor</h3>
+                <button onclick="logout()" class="logout-btn">Sair</button>
+            </div>
+            <form id="post-form" onsubmit="createPost(event)">
+                <div class="form-group">
+                    <label for="post-title">Título</label>
+                    <input type="text" id="post-title" placeholder="Digite um título...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="post-category">Categoria</label>
+                    <select id="post-category">
+                        <option value="pensamentos">💭 Pensamento</option>
+                        <option value="aforismos">🎯 Aforismo</option>
+                        <option value="frases">💫 Frase</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="post-content">Conteúdo</label>
+                    <textarea id="post-content" placeholder="Digite seu texto..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Publicar</button>
+            </form>
+        </div>
+
+        <div class="visitor-comments">
+            <h2 style="color: #27ae60; margin-bottom: 25px; text-align: center; font-size: 1.8rem;">💬 Deixe sua Opinião</h2>
+            
+            <div class="comment-form">
+                <form id="comment-form" onsubmit="addComment(event)">
+                    <div class="form-group">
+                        <label for="visitor-name">Seu Nome:</label>
+                        <input type="text" id="visitor-name" placeholder="Digite seu nome..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="visitor-comment">Sua Opinião:</label>
+                        <textarea id="visitor-comment" placeholder="Deixe sua opinião sobre os escritos..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar</button>
+                </form>
+            </div>
+
+            <h3 style="color: #27ae60; margin-bottom: 20px;">📝 Opiniões dos Leitores:</h3>
+            <div id="comments-list">
+                <div class="comment-item">
+                    <div class="comment-name">Maria Silva</div>
+                    <div class="comment-text">Reflexões profundas que tocam a alma!</div>
+                    <div class="comment-date">24/09/2025</div>
+                </div>
+                <div class="comment-item">
+                    <div class="comment-name">João Santos</div>
+                    <div class="comment-text">Palavras que inspiram e transformam. Parabéns!</div>
+                    <div class="comment-date">23/09/2025</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>© 2025 Joseni Caminha</strong></p>
+            <p>Escritor • Todos os direitos reservados</p>
+            <div style="font-style: italic; color: #bdc3c7; margin-top: 15px; font-size: 1.1em;">"Cada palavra escrita é uma semente plantada na eternidade"</div>
+        </div>
+    </div>
+
+    <script>
+        // Indicador de status
+        function updateStatus(message, color = '#4CAF50') {
+            const status = document.getElementById('status');
+            if (status) {
+                status.textContent = message;
+                status.style.background = color;
+            }
+        }
+
+        // Variáveis globais simples
+        let posts = {};
+        let comments = [];
+        let isLoggedIn = false;
+
+        // Frases para rotação
+        const quotes = [
+            "A palavra é a ponte entre a verdade e a mentira.",
+            "Cada reflexão é uma passagem para um agir melhor.",
+            "O silêncio contribui para o entendimento do inexplicável.",
+            "A sabedoria é ouvir para falar e silenciar para entender.",
+            "Escrever é falar com o coração.",
+            "O tempo é o caminho sem volta que percorremos durante o viver.",
+            "A lágrima é a prova de que somos humanos.",
+            "O amor é o poder de ser dois em um."
+        ];
+
+        // Navegação entre seções
+        function showContent(section) {
+            // Remove classe active de todos os botões
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+            
+            // Adiciona active ao botão clicado
+            event.target.classList.add('active');
+            
+            // Mostra a seção correspondente
+            const sectionElement = document.getElementById(section);
+            if (sectionElement) {
+                sectionElement.classList.add('active');
+                updateStatus(`📖 Seção: ${section}`, '#2ecc71');
+            }
+        }
+
+        // Sistema de login
+        function login() {
+            const password = document.getElementById('admin-password');
+            if (password && password.value === 'joseni2025') {
+                isLoggedIn = true;
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                password.value = '';
+                updateStatus('🔓 Admin logado', '#2ecc71');
+                alert('Login realizado com sucesso!');
+            } else {
+                updateStatus('❌ Senha incorreta', '#e74c3c');
+                alert('Senha incorreta!');
+                if (password) password.value = '';
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            document.getElementById('admin-login').classList.remove('hidden');
+            document.getElementById('admin-panel').classList.add('hidden');
+            updateStatus('🔒 Admin deslogado', '#667eea');
+        }
+
+        // Criar post
+        function createPost(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('post-title').value.trim();
+            const category = document.getElementById('post-category').value;
+            const content = document.getElementById('post-content').value.trim();
+
+            if (!content) {
+                alert('Por favor, digite o conteúdo!');
+                return;
+            }
+
+            // Cria o post
+            if (!posts[category]) posts[category] = [];
+            
+            const newPost = {
+                id: Date.now(),
+                title: title || 'Sem título',
+                content: content,
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+
+            posts[category].unshift(newPost);
+            
+            // Atualiza a interface
+            renderSection(category);
+            
+            // Limpa o formulário
+            document.getElementById('post-title').value = '';
+            document.getElementById('post-content').value = '';
+            
+            updateStatus('✅ Post publicado', '#2ecc71');
+            alert('Post publicado com sucesso!');
+        }
+
+        // Renderizar seção
+        function renderSection(category) {
+            const container = document.getElementById(category + '-lista');
+            if (!container || !posts[category] || posts[category].length === 0) return;
+
+            const html = posts[category].map(post => `
+                <div class="content-item">
+                    <h3>${post.title}</h3>
+                    <p class="content-text">"${post.content}"</p>
+                    <p class="content-author">— Joseni Caminha</p>
+                    ${isLoggedIn ? `<button onclick="deletePost('${category}', ${post.id})" style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 10px;">Excluir</button>` : ''}
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+
+        // Excluir post
+        function deletePost(category, id) {
+            if (confirm('Tem certeza que deseja excluir?')) {
+                posts[category] = posts[category].filter(post => post.id !== id);
+                renderSection(category);
+                updateStatus('🗑️ Post excluído', '#e67e22');
+            }
+        }
+
+        // Adicionar comentário
+        function addComment(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('visitor-name').value.trim();
+            const text = document.getElementById('visitor-comment').value.trim();
+
+            if (!name || !text) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+
+            const comment = {
+                name: name,
+                text: text,
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+
+            comments.unshift(comment);
+            renderComments();
+            
+            // Limpa formulário
+            document.getElementById('visitor-name').value = '';
+            document.getElementById('visitor-comment').value = '';
+            
+            updateStatus('💬 Comentário adicionado', '#27ae60');
+            alert('Comentário enviado com sucesso!');
+        }
+
+        // Renderizar comentários
+        function renderComments() {
+            const container = document.getElementById('comments-list');
+            if (!container) return;
+
+            const html = comments.map(comment => `
+                <div class="comment-item">
+                    <div class="comment-name">${comment.name}</div>
+                    <div class="comment-text">${comment.text}</div>
+                    <div class="comment-date">${comment.date}</div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+
+        // Rotação de frases
+        function setupQuoteRotation() {
+            let currentIndex = 0;
+            const quoteElement = document.getElementById('author-quote');
+            
+            if (!quoteElement) return;
+
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % quotes.length;
+                quoteElement.style.opacity = '0';
+                
+                setTimeout(() => {
+                    quoteElement.textContent = `"${quotes[currentIndex]}"`;
+                    quoteElement.style.opacity = '1';
+                }, 300);
+            }, 4000);
+        }
+
+        // Inicialização
+        function initializeBlog() {
+            try {
+                updateStatus('🚀 Blog carregado!', '#4CAF50');
+                
+                // Configura rotação de frases
+                setupQuoteRotation();
+                
+                // Adiciona event listener para Enter no campo de senha
+                const passwordField = document.getElementById('admin-password');
+                if (passwordField) {
+                    passwordField.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            login();
+                        }
+                    });
+                }
+                
+                // Oculta indicador após 3 segundos
+                setTimeout(() => {
+                    const status = document.getElementById('status');
+                    if (status) {
+                        status.style.display = 'none';
+                    }
+                }, 3000);
+                
+            } catch (error) {
+                updateStatus('❌ Erro: ' + error.message, '#e74c3c');
+                console.error('Erro na inicialização:', error);
+            }
+        }
+
+        // Inicia quando o DOM estiver carregado
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeBlog);
+        } else {
+            initializeBlog();
+        }
+    </script>
+</body>
+</html>
